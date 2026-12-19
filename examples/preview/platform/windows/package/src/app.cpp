@@ -56,7 +56,7 @@ View BrandPanel(const ThemeSpec& theme) {
     Column {
       Text(installer_strings::application_setup)
           .Style(TextStyle{Font::System(12.0F).WithWeight(FontWeight::SemiBold), secondary_text}),
-      Text("Map Preview")
+      Text("BaiduMap Preview")
           .Style(TextStyle{Font::System(28.0F).WithWeight(FontWeight::SemiBold), theme.colors.on_primary}),
       Text(installer_strings::guided_setup)
           .Style(TextStyle{Font::System(theme.typography.body_medium), secondary_text}),
@@ -232,13 +232,13 @@ View InstallerContent() {
     );
   } else if (status.phase == InstallerPhase::Ready &&
              (status.product == InstallerProductState::Absent || status.product == InstallerProductState::Present)) {
-    const TextEditingValue destination_value = destination.Get().value_or(
+    const TextEditingValue destination_value = destination->value_or(
         TextEditingValue::FromText(InstallPathText(status.default_destination))
     );
     const std::optional<std::filesystem::path> destination_path = ParseInstallPath(destination_value.text);
     const std::filesystem::path browse_initial = destination_path.value_or(status.default_destination);
     const bool create_desktop_shortcut =
-        desktop_shortcut.Get().value_or(status.default_create_desktop_shortcut);
+        desktop_shortcut->value_or(status.default_create_desktop_shortcut);
     eyebrow = installer_strings::installation;
     heading = installer_strings::ready_to_install;
     details.push_back(
@@ -418,7 +418,7 @@ const Application application{
     InstallerPage,
     {
         .window = {
-            .title = "Map Preview",
+            .title = "BaiduMap Preview",
             .initial_size = {780.0F, 500.0F},
             .minimum_size = Size{720.0F, 460.0F},
         },

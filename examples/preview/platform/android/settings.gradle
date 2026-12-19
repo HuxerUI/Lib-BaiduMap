@@ -95,7 +95,7 @@ gradle.ext.huxeruiBuildSystem = huxeruiBuildSystem
 gradle.ext.huxeruiHome = huxeruiHome
 gradle.ext.huxeruiUsesSource = huxeruiUsesSource
 gradle.ext.huxeruiAndroidArchive = huxeruiArchive
-rootProject.name = "Map Preview"
+rootProject.name = "BaiduMap Preview"
 if (huxeruiUsesSource) {
     include(":HuxerUI")
     project(":HuxerUI").projectDir = huxeruiLibrary

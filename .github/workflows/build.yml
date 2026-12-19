@@ -10,9 +10,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DHUXERUI_MAP_BUILD_VIEW=OFF -DHUXERUI_MAP_BUILD_TESTS=ON
-      - run: cmake --build build --config Release
-      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Run model tests without the HuxerUI SDK
+        shell: bash
+        run: |
+          clang++ -std=c++20 -Iinclude src/types.cpp tests/model_tests.cpp -o model_tests
+          ./model_tests
   android:
     runs-on: ubuntu-latest
     steps:

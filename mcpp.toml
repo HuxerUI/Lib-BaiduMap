@@ -1,26 +1,43 @@
 [package]
 namespace   = "huxerui"
-name        = "map"
+name        = "baidumap"
 version     = "0.1.0"
 standard    = "c++23"
 license     = "MIT"
-repo        = "https://github.com/HuxerUI/Lib-Map"
-description = "Cross-platform declarative map view, types, and overlay validation for HuxerUI"
+repo        = "https://github.com/HuxerUI/Lib-BaiduMap"
+description = "Native BaiduMap views for HuxerUI on Android and iOS"
 
 [package.metadata.huxerui]
-library   = "HuxerUI::Map"
-namespace = "huxerui::map"
-id        = "org.huxerui.lib.map"
+name      = "Lib-BaiduMap"
+library   = "HuxerUI::BaiduMap"
+namespace = "huxerui::baidumap"
+id        = "org.huxerui.lib.baidumap"
 
 [dependencies]
-huxerui.huxerui = "0.5.5"
+huxerui.huxerui = "0.8.0"
 
-[targets.map]
+[targets.huxerui_baidumap]
 kind = "lib"
 
 [lib]
-path = "modules/map.cppm"
+path = "modules/baidumap.cppm"
 
 [build]
 sources      = []
-include_dirs = ["include"]
+include_dirs = ["include", "src"]
+
+[target.'cfg(env = "android")'.build]
+sources = ["platform/android/src/main/cpp/map_android.cpp"]
+
+[target.'cfg(os = "ios")'.build]
+sources  = ["platform/ios/src/*.mm"]
+cxxflags = ["-fobjc-arc"]
+
+[target.'cfg(os = "ios")'.runtime]
+frameworks = ["BaiduMapAPI_Base", "BaiduMapAPI_Map", "UIKit", "CoreLocation", "QuartzCore", "SystemConfiguration",
+              "CoreTelephony", "Security", "CoreGraphics", "CoreText", "AVFAudio", "OpenGLES",
+              "Metal", "MetalKit", "GLKit", "CoreMotion", "Accelerate"]
+libraries = ["z", "sqlite3"]
+
+[target.'cfg(not(any(env = "android", os = "ios")))'.build]
+sources = ["platform/unsupported/map_unavailable.cpp"]

@@ -1,23 +1,18 @@
-# Validation — 2026-11-05
+# Validation
 
-Verified against HuxerUI `cadb1696cfa7b87d9d2d316b3ecba07b85a46962`.
+These checks used Windows, MSVC, HuxerUI 0.8.0, and CMake 3.31.8.
 
 | Check | Result |
 | --- | --- |
-| Standalone model build and CTest, MSVC / Release | Passed |
-| Full HuxerUI component build, MSVC / Release | Passed |
-| Model and platform payload/event CTest | 2/2 passed |
-| Library and preview project-plan output | Passed |
-| Preview library dependency graph | Passed |
-| Android Java adapters / debug AAR | Passed |
-| Android arm64 C++/JNI build and complete debug APK | Passed |
-| APK contents: both provider SDKs, app, HuxerUI and resources | Verified |
-| Packaged C++ runtime | Build ID matches NDK 29 runtime |
-| Desktop preview: layout, provider switch, toolbar interaction | Checked in running app |
-| iOS SDK API signatures | Reviewed against AMap 11.2.000 and BaiduMapKit 7.2.0 headers |
-| iOS compilation / signing / rendering | Not run: Windows host |
-| Live map authentication / rendering / mobile lifecycle | Not run: no provider keys or connected device |
+| Model tests compiled directly with Clang without the HuxerUI SDK | Passed |
+| Windows Release library and independent preview | Built successfully |
+| Model, property encoding, and events | Both CTest targets passed |
+| Android Java adapter | Debug AAR built successfully |
+| Android arm64-v8a preview | Debug APK built successfully. The library graph contains only `HuxerUI::BaiduMap`. |
+| Temporary app using both map libraries | Linked on Windows and Android |
+| Windowless preview on Windows | Verified the platform notice and mount controls in light and dark themes at widths of 390 and 1080 logical pixels. |
+| Preview language | With the system locale set to `zh-CN`, the preview opened in English. Switching to Simplified Chinese and back preserved the mount toggle and consent checkbox in all four theme and width combinations. |
 
-Android build used JDK 17, Gradle 8.13, AGP 8.13.2, API 36, NDK 29.0.14206865, AMap 10.0.600 and Baidu 8.2.0. The vendor common JAR emits D8 stack-map warnings; the complete APK still builds successfully. No real API key was used or committed.
+Android builds used JDK 17, API 36, NDK 29.0.14206865, Gradle 8.13, and AGP 8.13.2. No live API key was used. D8 reported stack map table warnings for the Baidu dependency `common-1.0.43`. The debug build succeeded.
 
-Use the device acceptance steps in `examples/preview/README.md` after configuring app-specific keys. A successful build does not establish SDK authentication or mobile rendering correctness.
+iOS checks covered configuration and scripts only. The adapter has yet to be compiled with Xcode. The mcpp review covered the manifest and module exports only. Follow the [device checks](../examples/preview/README.md#device-checks) to verify authentication, rendering, gestures, and lifecycle handling on a device.

@@ -1,1 +1,1 @@
--keep class org.huxerui.lib.map.preview.PhotoThumbnailModule { *; }
+# Lib-BaiduMap supplies its SDK and platform factory rules through consumer-rules.pro.

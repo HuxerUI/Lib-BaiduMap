@@ -139,18 +139,17 @@ android {
         buildConfig = true
     }
 
-    namespace = "org.huxerui.lib.map.preview"
+    namespace = "org.huxerui.lib.baidumap.preview"
     compileSdk = huxeruiCompileSdk
     ndkVersion = huxeruiNdkVersion
 
     defaultConfig {
-        applicationId = "org.huxerui.lib.map.preview"
+        applicationId = "org.huxerui.lib.baidumap.preview"
         minSdk = huxeruiMinSdk
         targetSdk = huxeruiTargetSdk
         versionCode = 1
         versionName = "1.0"
         manifestPlaceholders = [
-            amapApiKey: providers.environmentVariable("AMAP_ANDROID_API_KEY").getOrElse(mapLocalProperties.getProperty("amap.apiKey", "")),
             baiduApiKey: providers.environmentVariable("BAIDU_ANDROID_API_KEY").getOrElse(mapLocalProperties.getProperty("baidu.apiKey", ""))
         ]
 

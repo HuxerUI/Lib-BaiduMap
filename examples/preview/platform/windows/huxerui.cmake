@@ -47,13 +47,13 @@ function(huxerui_configure_platform_app target_name install_component)
 
     string(UUID HUXERUI_WINDOWS_MSI_UPGRADE_CODE
             NAMESPACE 6ba7b810-9dad-11d1-80b4-00c04fd430c8
-            NAME "org.huxerui.lib.map.preview.msi"
+            NAME "org.huxerui.lib.baidumap.preview.msi"
             TYPE SHA1
             UPPER
     )
     string(UUID HUXERUI_WINDOWS_BUNDLE_UPGRADE_CODE
             NAMESPACE 6ba7b810-9dad-11d1-80b4-00c04fd430c8
-            NAME "org.huxerui.lib.map.preview.bundle"
+            NAME "org.huxerui.lib.baidumap.preview.bundle"
             TYPE SHA1
             UPPER
     )
@@ -90,10 +90,10 @@ function(huxerui_configure_platform_app target_name install_component)
                 "${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/$<CONFIG>/installer.json"
     )
     set_target_properties(${target_name}_installer PROPERTIES
-            OUTPUT_NAME "example_map-Installer"
+            OUTPUT_NAME "example_baidumap-Installer"
     )
     file(GENERATE
             OUTPUT "${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/$<CONFIG>/package.json"
-            CONTENT "{\n  \"schema\": 1,\n  \"name\": \"Map Preview\",\n  \"target\": \"example_map\",\n  \"version\": \"${PROJECT_VERSION}\",\n  \"installComponent\": \"${install_component}\",\n  \"packageSource\": \"${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/Package.wxs\",\n  \"bundleSource\": \"${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/Bundle.wxs\",\n  \"installerPlan\": \"${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/$<CONFIG>/installer.json\"\n}\n"
+            CONTENT "{\n  \"schema\": 1,\n  \"name\": \"BaiduMap Preview\",\n  \"target\": \"example_baidumap\",\n  \"version\": \"${PROJECT_VERSION}\",\n  \"installComponent\": \"${install_component}\",\n  \"packageSource\": \"${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/Package.wxs\",\n  \"bundleSource\": \"${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/Bundle.wxs\",\n  \"installerPlan\": \"${HUXERUI_WINDOWS_PACKAGE_DIRECTORY}/$<CONFIG>/installer.json\"\n}\n"
     )
 endfunction()

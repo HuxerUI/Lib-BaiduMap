@@ -8,74 +8,59 @@ if (CMAKE_HOST_APPLE AND (NOT CMAKE_SYSTEM_NAME OR CMAKE_SYSTEM_NAME STREQUAL "D
     set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Minimum macOS deployment target")
 endif ()
 
-project(lib_map VERSION 0.1.0 LANGUAGES NONE)
+project(lib_baidumap VERSION 0.1.0 LANGUAGES NONE)
 
-option(HUXERUI_MAP_BUILD_VIEW "Build the HuxerUI map components" ON)
-option(HUXERUI_MAP_BUILD_TESTS "Build map tests" OFF)
-option(HUXERUI_MAP_BUILD_EXAMPLES "Build the map preview app" OFF)
-option(HUXERUI_MAP_ENABLE_AMAP "Enable the iOS AMap backend (Android includes both providers)" ON)
-option(HUXERUI_MAP_ENABLE_BAIDU "Enable the iOS Baidu backend (Android includes both providers)" ON)
 include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
 
-set(_map_sources src/types.cpp)
-if(HUXERUI_MAP_BUILD_VIEW)
-    list(APPEND _map_sources src/map.cpp)
-    if(ANDROID)
-        list(APPEND _map_sources platform/android/src/main/cpp/map_android.cpp)
-    elseif(IOS)
-        if(NOT HUXERUI_LIBRARY_GRAPH_ONLY)
-            enable_language(OBJCXX)
-        endif()
-        list(APPEND _map_sources platform/ios/src/map_ios.mm)
-        if(HUXERUI_MAP_ENABLE_AMAP)
-            list(APPEND _map_sources platform/ios/src/amap_ios.mm)
-        endif()
-        if(HUXERUI_MAP_ENABLE_BAIDU)
-            list(APPEND _map_sources platform/ios/src/baidu_ios.mm)
-        endif()
-    else()
-        list(APPEND _map_sources src/map_unavailable.cpp)
-    endif()
-    huxerui_add_library(huxerui_map
-        SOURCES ${_map_sources}
+set(map_sources src/types.cpp src/map.cpp)
+if (ANDROID)
+    list(APPEND map_sources platform/android/src/main/cpp/map_android.cpp)
+elseif (IOS)
+    list(APPEND map_sources platform/ios/src/map_ios.mm platform/ios/src/baidu_ios.mm)
+else ()
+    list(APPEND map_sources platform/unsupported/map_unavailable.cpp)
+endif ()
+
+huxerui_add_library(huxerui_baidumap
+        SOURCES ${map_sources}
         PUBLIC_INCLUDES
             "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
-            "$<INSTALL_INTERFACE:include>")
-else()
-    add_library(huxerui_map STATIC ${_map_sources})
-endif()
-add_library(HuxerUI::Map ALIAS huxerui_map)
-if(HUXERUI_LIBRARY_GRAPH_ONLY)
-    return()
-endif()
+            "$<INSTALL_INTERFACE:include>"
+)
+add_library(HuxerUI::BaiduMap ALIAS huxerui_baidumap)
 
-target_compile_features(huxerui_map PUBLIC cxx_std_20)
-set_target_properties(huxerui_map PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
-target_include_directories(huxerui_map PRIVATE src)
-target_compile_options(huxerui_map PRIVATE
-    "$<$<CXX_COMPILER_ID:MSVC>:/utf-8;/W4;/permissive->"
-    "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>")
-if(HUXERUI_MAP_BUILD_VIEW)
-    target_link_libraries(huxerui_map PUBLIC HuxerUI::huxerui)
-    if(IOS)
-        include(cmake/iOSMapSDKs.cmake)
-    endif()
-endif()
-if(HUXERUI_MAP_BUILD_TESTS)
+if (HUXERUI_LIBRARY_GRAPH_ONLY)
+    return()
+endif ()
+
+target_compile_features(huxerui_baidumap PUBLIC cxx_std_20)
+set_target_properties(huxerui_baidumap PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
+target_include_directories(huxerui_baidumap PRIVATE src)
+target_compile_options(huxerui_baidumap PRIVATE
+        "$<$<CXX_COMPILER_ID:MSVC>:/utf-8;/W4;/permissive->"
+        "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>"
+)
+
+if (TARGET HuxerUI::huxerui_static)
+    target_link_libraries(huxerui_baidumap PUBLIC HuxerUI::huxerui_static)
+else ()
+    target_link_libraries(huxerui_baidumap PUBLIC HuxerUI::huxerui)
+endif ()
+
+if (IOS)
+    include(cmake/iOSMapSDKs.cmake)
+endif ()
+
+option(HUXERUI_BAIDUMAP_BUILD_TESTS "Build Baidu Maps tests" OFF)
+if (HUXERUI_BAIDUMAP_BUILD_TESTS)
     enable_testing()
-    add_executable(map_model_tests tests/model_tests.cpp)
-    target_link_libraries(map_model_tests PRIVATE HuxerUI::Map)
-    add_test(NAME map.model COMMAND map_model_tests)
-    if(HUXERUI_MAP_BUILD_VIEW)
-        add_executable(map_payload_tests tests/payload_tests.cpp)
-        target_include_directories(map_payload_tests PRIVATE src)
-        target_link_libraries(map_payload_tests PRIVATE HuxerUI::Map)
-        add_test(NAME map.payload COMMAND map_payload_tests)
-    endif()
-endif()
-if(HUXERUI_MAP_BUILD_EXAMPLES)
-    if(NOT HUXERUI_MAP_BUILD_VIEW)
-        message(FATAL_ERROR "The preview requires HUXERUI_MAP_BUILD_VIEW=ON")
-    endif()
-    add_subdirectory(examples/preview)
-endif()
+
+    add_executable(baidumap_model_tests tests/model_tests.cpp)
+    target_link_libraries(baidumap_model_tests PRIVATE HuxerUI::BaiduMap)
+    add_test(NAME baidumap.model COMMAND baidumap_model_tests)
+
+    add_executable(baidumap_payload_tests tests/payload_tests.cpp)
+    target_include_directories(baidumap_payload_tests PRIVATE src)
+    target_link_libraries(baidumap_payload_tests PRIVATE HuxerUI::BaiduMap)
+    add_test(NAME baidumap.payload COMMAND baidumap_payload_tests)
+endif ()

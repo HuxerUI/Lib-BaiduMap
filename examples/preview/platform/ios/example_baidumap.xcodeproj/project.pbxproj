@@ -14,7 +14,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		000000000000000000000200 /* Map Preview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Map Preview.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000200 /* BaiduMap Preview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BaiduMap Preview.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000000201 /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
 		000000000000000000000202 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		000000000000000000000203 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -74,7 +74,7 @@
 		000000000000000000000403 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000200 /* Map Preview.app */,
+				000000000000000000000200 /* BaiduMap Preview.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -91,9 +91,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		000000000000000000000500 /* example_map */ = {
+		000000000000000000000500 /* example_baidumap */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 000000000000000000000702 /* Build configuration list for PBXNativeTarget "example_map" */;
+			buildConfigurationList = 000000000000000000000702 /* Build configuration list for PBXNativeTarget "example_baidumap" */;
 			buildPhases = (
 				000000000000000000000304 /* Build HuxerUI Core */,
 				000000000000000000000301 /* Sources */,
@@ -105,12 +105,12 @@
 			);
 			dependencies = (
 			);
-			name = example_map;
+			name = example_baidumap;
 			packageProductDependencies = (
 				000000000000000000000901 /* HuxerUILibraries */,
 			);
-			productName = "Map Preview";
-			productReference = 000000000000000000000200 /* Map Preview.app */;
+			productName = "BaiduMap Preview";
+			productReference = 000000000000000000000200 /* BaiduMap Preview.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -127,7 +127,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 000000000000000000000701 /* Build configuration list for PBXProject "example_map" */;
+			buildConfigurationList = 000000000000000000000701 /* Build configuration list for PBXProject "example_baidumap" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -143,7 +143,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				000000000000000000000500 /* example_map */,
+				000000000000000000000500 /* example_baidumap */,
 			);
 		};
 /* End PBXProject section */
@@ -250,7 +250,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		000000000000000000000701 /* Build configuration list for PBXProject "example_map" */ = {
+		000000000000000000000701 /* Build configuration list for PBXProject "example_baidumap" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				000000000000000000000801 /* Debug */,
@@ -259,7 +259,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		000000000000000000000702 /* Build configuration list for PBXNativeTarget "example_map" */ = {
+		000000000000000000000702 /* Build configuration list for PBXNativeTarget "example_baidumap" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				000000000000000000000803 /* Debug */,

@@ -9,9 +9,8 @@ if (CMAKE_HOST_APPLE AND (NOT CMAKE_SYSTEM_NAME OR CMAKE_SYSTEM_NAME STREQUAL "D
 endif ()
 
 if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-    project(example_map VERSION 0.1.0 LANGUAGES NONE)
+    project(example_baidumap VERSION 0.1.0 LANGUAGES NONE)
     include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
-    set(HUXERUI_MAP_BUILD_EXAMPLES OFF)
 endif ()
 
 file(GLOB_RECURSE APP_SOURCE_FILES CONFIGURE_DEPENDS
@@ -42,28 +41,28 @@ elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
     list(APPEND APP_SOURCE_FILES ${APP_PLATFORM_SOURCE_FILES})
 endif ()
 
-huxerui_add_app(example_map
+huxerui_add_app(example_baidumap
         SOURCES
             ${APP_SOURCE_FILES}
         BUNDLE_NAME
-            "Map Preview"
+            "BaiduMap Preview"
         BUNDLE_IDENTIFIER
-            "org.huxerui.lib.map.preview"
+            "org.huxerui.lib.baidumap.preview"
 )
-huxerui_add_resources(example_map
+huxerui_add_resources(example_baidumap
         ROOT resources
         NAMESPACE app
 )
 
 if (COMMAND huxerui_configure_project_app)
-    huxerui_configure_project_app(example_map)
+    huxerui_configure_project_app(example_baidumap)
 endif ()
 
-if (TARGET HuxerUI::Map)
-    huxerui_use_library(example_map TARGET HuxerUI::Map)
+if (TARGET HuxerUI::BaiduMap)
+    huxerui_use_library(example_baidumap TARGET HuxerUI::BaiduMap)
 else ()
-    huxerui_use_library(example_map
-            TARGET HuxerUI::Map
+    huxerui_use_library(example_baidumap
+            TARGET HuxerUI::BaiduMap
             PATH "${CMAKE_CURRENT_SOURCE_DIR}/../.."
     )
 endif ()
@@ -71,4 +70,4 @@ endif ()
 if (HUXERUI_LIBRARY_GRAPH_ONLY)
     return()
 endif ()
-target_compile_options(example_map PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
+target_compile_options(example_baidumap PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")

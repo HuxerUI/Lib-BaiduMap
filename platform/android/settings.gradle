@@ -6,7 +6,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "Lib-Map"
+rootProject.name = "Lib-BaiduMap"
 def sdkHome = providers.environmentVariable("HUXERUI_HOME").orNull
 if (sdkHome != null && new File(sdkHome, "platform/android/huxerui").isDirectory()) {
     include(":HuxerUI")

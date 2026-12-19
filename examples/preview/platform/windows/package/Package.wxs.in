@@ -1,16 +1,16 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="Map Preview" Manufacturer="org.huxerui.lib.map.preview" Version="@HUXERUI_WINDOWS_PROJECT_VERSION@"
+  <Package Name="BaiduMap Preview" Manufacturer="org.huxerui.lib.baidumap.preview" Version="@HUXERUI_WINDOWS_PROJECT_VERSION@"
            UpgradeCode="@HUXERUI_WINDOWS_MSI_UPGRADE_CODE@" Scope="perMachine">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Map Preview is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of BaiduMap Preview is already installed." />
     <MediaTemplate EmbedCab="yes" />
     <Icon Id="ApplicationIcon" SourceFile="!(bindpath.Project)\app.ico" />
     <Property Id="ARPPRODUCTICON" Value="ApplicationIcon" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="Map Preview" />
+      <Directory Id="INSTALLFOLDER" Name="BaiduMap Preview" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="APPLICATIONPROGRAMMENU" Name="Map Preview" />
+      <Directory Id="APPLICATIONPROGRAMMENU" Name="BaiduMap Preview" />
     </StandardDirectory>
     <StandardDirectory Id="DesktopFolder" />
 
@@ -18,22 +18,22 @@
       <Files Include="!(bindpath.Application)\**" />
     </ComponentGroup>
     <Component Id="ApplicationShortcut" Directory="APPLICATIONPROGRAMMENU">
-      <Shortcut Id="ApplicationStartMenuShortcut" Name="Map Preview"
-                Target="[INSTALLFOLDER]example_map.exe" WorkingDirectory="INSTALLFOLDER"
+      <Shortcut Id="ApplicationStartMenuShortcut" Name="BaiduMap Preview"
+                Target="[INSTALLFOLDER]example_baidumap.exe" WorkingDirectory="INSTALLFOLDER"
                 Icon="ApplicationIcon" />
       <RemoveFolder Id="RemoveApplicationProgramMenu" On="uninstall" />
-      <RegistryValue Root="HKLM" Key="Software\org.huxerui.lib.map.preview\Map Preview" Name="installed"
+      <RegistryValue Root="HKLM" Key="Software\org.huxerui.lib.baidumap.preview\BaiduMap Preview" Name="installed"
                      Type="integer" Value="1" KeyPath="yes" />
     </Component>
     <Component Id="ApplicationDesktopShortcut" Directory="DesktopFolder">
-      <Shortcut Id="ApplicationDesktopShortcutLink" Name="Map Preview"
-                Target="[INSTALLFOLDER]example_map.exe" WorkingDirectory="INSTALLFOLDER"
+      <Shortcut Id="ApplicationDesktopShortcutLink" Name="BaiduMap Preview"
+                Target="[INSTALLFOLDER]example_baidumap.exe" WorkingDirectory="INSTALLFOLDER"
                 Icon="ApplicationIcon" />
-      <RegistryValue Root="HKLM" Key="Software\org.huxerui.lib.map.preview\Map Preview" Name="desktopShortcut"
+      <RegistryValue Root="HKLM" Key="Software\org.huxerui.lib.baidumap.preview\BaiduMap Preview" Name="desktopShortcut"
                      Type="integer" Value="1" KeyPath="yes" />
     </Component>
 
-    <Feature Id="Application" Title="Map Preview" Level="1">
+    <Feature Id="Application" Title="BaiduMap Preview" Level="1">
       <ComponentGroupRef Id="ApplicationFiles" />
       <ComponentRef Id="ApplicationShortcut" />
     </Feature>

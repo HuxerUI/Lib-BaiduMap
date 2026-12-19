@@ -8,11 +8,11 @@ if (HUXERUI_PROJECT_PLAN_OUTPUT)
 {
   "schema": 1,
   "kind": "library",
-  "name": "Lib-Map",
-  "id": "org.huxerui.lib.map",
-  "target": "huxerui_map",
-  "namespace": "huxerui::map",
-  "publicTarget": "HuxerUI::Map"
+  "name": "Lib-BaiduMap",
+  "id": "org.huxerui.lib.baidumap",
+  "target": "huxerui_baidumap",
+  "namespace": "huxerui::baidumap",
+  "publicTarget": "HuxerUI::BaiduMap"
 }
 ]=])
 endif ()
@@ -29,7 +29,7 @@ if (NOT HUXERUI_LIBRARY_GRAPH_ONLY)
     endif ()
 endif ()
 
-if (HUXERUI_MAP_BUILD_VIEW AND NOT TARGET HuxerUI::huxerui AND NOT TARGET HuxerUI::huxerui_static)
+if (NOT TARGET HuxerUI::huxerui AND NOT TARGET HuxerUI::huxerui_static)
     set(HUXERUI_HOME "$ENV{HUXERUI_HOME}" CACHE PATH "HuxerUI framework directory")
     if (HUXERUI_HOME AND EXISTS "${HUXERUI_HOME}/CMakeLists.txt"
             AND EXISTS "${HUXERUI_HOME}/include/huxerui/huxerui.h")

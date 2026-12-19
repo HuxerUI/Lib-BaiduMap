@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Map Preview
-Exec=example_map
-Icon=example_map
+Name=BaiduMap Preview
+Exec=example_baidumap
+Icon=example_baidumap
 Categories=Utility;
 Terminal=false

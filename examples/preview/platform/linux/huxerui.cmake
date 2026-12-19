@@ -8,7 +8,7 @@ function(huxerui_configure_platform_app target_name install_component)
 
     set(package_directory usr)
     if (HUXERUI_LINUX_SYSTEM_PACKAGE)
-        set(package_directory "usr/lib/org.huxerui.lib.map.preview")
+        set(package_directory "usr/lib/org.huxerui.lib.baidumap.preview")
     endif ()
     install(TARGETS ${target_name}
             RUNTIME DESTINATION "${package_directory}/bin"
@@ -29,28 +29,28 @@ function(huxerui_configure_platform_app target_name install_component)
         )
     endif ()
     if (HUXERUI_LINUX_SYSTEM_PACKAGE)
-        file(READ "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_map.desktop" desktop_entry)
+        file(READ "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_baidumap.desktop" desktop_entry)
         string(REGEX REPLACE "(^|\n)Exec=[^\n]*" "\\1Exec=/${package_directory}/bin/$<TARGET_FILE_NAME:${target_name}>"
                 desktop_entry "${desktop_entry}")
-        string(REGEX REPLACE "(^|\n)Icon=[^\n]*" "\\1Icon=org.huxerui.lib.map.preview" desktop_entry "${desktop_entry}")
-        set(installed_desktop_entry "${CMAKE_CURRENT_BINARY_DIR}/huxerui-package/$<CONFIG>/org.huxerui.lib.map.preview.desktop")
+        string(REGEX REPLACE "(^|\n)Icon=[^\n]*" "\\1Icon=org.huxerui.lib.baidumap.preview" desktop_entry "${desktop_entry}")
+        set(installed_desktop_entry "${CMAKE_CURRENT_BINARY_DIR}/huxerui-package/$<CONFIG>/org.huxerui.lib.baidumap.preview.desktop")
         file(GENERATE OUTPUT "${installed_desktop_entry}" CONTENT "${desktop_entry}")
         install(FILES "${installed_desktop_entry}" DESTINATION usr/share/applications COMPONENT "${install_component}")
-        install(FILES "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_map.svg"
+        install(FILES "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_baidumap.svg"
                 DESTINATION usr/share/icons/hicolor/scalable/apps
-                RENAME "org.huxerui.lib.map.preview.svg" COMPONENT "${install_component}")
+                RENAME "org.huxerui.lib.baidumap.preview.svg" COMPONENT "${install_component}")
         file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/huxerui-package/LinuxCPack.cmake" CONTENT [=[
-set(CPACK_PACKAGE_NAME "org.huxerui.lib.map.preview")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Map Preview")
-set(CPACK_PACKAGE_DESCRIPTION "Map Preview")
+set(CPACK_PACKAGE_NAME "org.huxerui.lib.baidumap.preview")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "BaiduMap Preview")
+set(CPACK_PACKAGE_DESCRIPTION "BaiduMap Preview")
 set(CPACK_PACKAGING_INSTALL_PREFIX "/")
 set(CPACK_PACKAGE_RELOCATABLE OFF)
 
-set(CPACK_DEBIAN_PACKAGE_MAINTAINER "org.huxerui.lib.map.preview")
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "org.huxerui.lib.baidumap.preview")
 set(CPACK_DEBIAN_PACKAGE_DEPENDS "libgtk-4-1 (>= 4.14), librsvg2-common")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 
-set(CPACK_RPM_PACKAGE_DESCRIPTION "Map Preview")
+set(CPACK_RPM_PACKAGE_DESCRIPTION "BaiduMap Preview")
 set(CPACK_RPM_PACKAGE_REQUIRES "gtk4 >= 4.14")
 set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
         /usr/share/applications /usr/share/icons /usr/share/icons/hicolor
@@ -65,8 +65,8 @@ set(CPACK_PRE_BUILD_SCRIPTS "@CMAKE_CURRENT_FUNCTION_LIST_DIR@/package/rpm_depen
             COMPONENT "${install_component}"
     )
     install(FILES
-            "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_map.desktop"
-            "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_map.svg"
+            "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_baidumap.desktop"
+            "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/package/example_baidumap.svg"
             DESTINATION .
             COMPONENT "${install_component}"
     )

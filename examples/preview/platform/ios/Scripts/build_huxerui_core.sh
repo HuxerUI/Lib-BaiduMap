@@ -73,8 +73,8 @@ if [ "$HUXERUI_BUILD_SYSTEM" = mcpp ]; then
     exit 1
   fi
   # The core keeps the location mcpp gave it; the shell reads it where it reads a CMake core.
-  rm -rf "$HUXERUI_CORE_BUILD_DIR/huxerui-ios/example_map"
-  ln -s "${1%/}" "$HUXERUI_CORE_BUILD_DIR/huxerui-ios/example_map"
+  rm -rf "$HUXERUI_CORE_BUILD_DIR/huxerui-ios/example_baidumap"
+  ln -s "${1%/}" "$HUXERUI_CORE_BUILD_DIR/huxerui-ios/example_baidumap"
   exit 0
 fi
 
@@ -86,6 +86,8 @@ HUXERUI_CMAKE_ARCHS=$(printf '%s' "$ARCHS" | tr ' ' ';')
   -DCMAKE_OSX_DEPLOYMENT_TARGET="$IPHONEOS_DEPLOYMENT_TARGET" \
   -DCMAKE_BUILD_TYPE="$CONFIGURATION" \
   -DHUXERUI_HOME="$HUXERUI_HOME" \
+  -DHUXERUI_BAIDUMAP_IOS_FRAMEWORK_DIRS="${HUXERUI_BAIDUMAP_IOS_FRAMEWORK_DIRS:-}" \
+  -DHUXERUI_BAIDUMAP_IOS_EXTRA_LIBRARIES="${HUXERUI_BAIDUMAP_IOS_EXTRA_LIBRARIES:-}" \
   -DHUXERUI_OPTIMIZATION="${HUXERUI_OPTIMIZATION:-default}" \
   -DHUXERUI_ENABLE_LTO="${HUXERUI_ENABLE_LTO:-OFF}" \
   -DHUXERUI_ENABLE_PROFILING="${HUXERUI_ENABLE_PROFILING:-OFF}" \
@@ -94,4 +96,4 @@ HUXERUI_CMAKE_ARCHS=$(printf '%s' "$ARCHS" | tr ' ' ';')
   -DHUXERUI_BUILD_EXAMPLES=OFF \
   -DHUXERUI_BUILD_CLI=OFF
 # A bare --parallel lets Make start every compile at once, which exhausts memory on a small Mac.
-"${HUXERUI_CMAKE_EXECUTABLE:-cmake}" --build "$HUXERUI_CORE_BUILD_DIR" --target example_map_huxerui_ios_core --parallel "$(sysctl -n hw.logicalcpu)"
+"${HUXERUI_CMAKE_EXECUTABLE:-cmake}" --build "$HUXERUI_CORE_BUILD_DIR" --target example_baidumap_huxerui_ios_core --parallel "$(sysctl -n hw.logicalcpu)"

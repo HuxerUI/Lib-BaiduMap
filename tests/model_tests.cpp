@@ -1,24 +1,37 @@
-#include <huxerui/map/types.h>
+#include <huxerui/baidumap/types.h>
+
 #include <functional>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
 
-using namespace huxerui::map;
+using namespace huxerui::baidumap;
+
 namespace {
+
 int checks = 0;
+
 void Check(bool condition) {
   ++checks;
-  if (!condition) throw std::runtime_error("Map model check failed: " + std::to_string(checks));
+  if (!condition) {
+    throw std::runtime_error("Map model check failed: " + std::to_string(checks));
+  }
 }
+
 void Reject(const std::function<void(MapOptions&)>& change) {
   MapOptions options;
   change(options);
   bool rejected = false;
-  try { Validate(options); } catch (const std::invalid_argument&) { rejected = true; }
+  try {
+    Validate(options);
+  } catch (const std::invalid_argument&) {
+    rejected = true;
+  }
   Check(rejected);
 }
-}
+
+} // namespace
+
 int main() {
   try {
     Validate(MapOptions{});
@@ -47,5 +60,8 @@ int main() {
     Validate(valid);
     Check(valid == MapOptions(valid));
     std::cout << checks << " map model checks passed\n";
-  } catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; }
+  } catch (const std::exception& error) {
+    std::cerr << error.what() << '\n';
+    return 1;
+  }
 }
