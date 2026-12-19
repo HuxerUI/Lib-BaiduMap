@@ -4,7 +4,7 @@ These checks used Windows, MSVC, HuxerUI 0.8.0, and CMake 3.31.8.
 
 | Check | Result |
 | --- | --- |
-| Model tests compiled directly with Clang without the HuxerUI SDK | Passed |
+| Standalone model tests without the HuxerUI SDK (`cmake -S tests -B build-model`) | Passed |
 | Windows Release library and independent preview | Built successfully |
 | Model, property encoding, and events | Both CTest targets passed |
 | Android Java adapter | Debug AAR built successfully |
