@@ -18,7 +18,7 @@ if (ANDROID)
 elseif (IOS)
     list(APPEND map_sources platform/ios/src/map_ios.mm platform/ios/src/baidu_ios.mm)
 else ()
-    list(APPEND map_sources platform/unsupported/map_unavailable.cpp)
+    list(APPEND map_sources src/map_unavailable.cpp)
 endif ()
 
 huxerui_add_library(huxerui_baidumap
@@ -41,12 +41,6 @@ target_compile_options(huxerui_baidumap PRIVATE
         "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>"
 )
 
-if (TARGET HuxerUI::huxerui_static)
-    target_link_libraries(huxerui_baidumap PUBLIC HuxerUI::huxerui_static)
-else ()
-    target_link_libraries(huxerui_baidumap PUBLIC HuxerUI::huxerui)
-endif ()
-
 if (IOS)
     include(cmake/iOSMapSDKs.cmake)
 endif ()
@@ -55,12 +49,18 @@ option(HUXERUI_BAIDUMAP_BUILD_TESTS "Build Baidu Maps tests" OFF)
 if (HUXERUI_BAIDUMAP_BUILD_TESTS)
     enable_testing()
 
+    if (TARGET HuxerUI::huxerui_static)
+        set(BAIDUMAP_TEST_FRAMEWORK HuxerUI::huxerui_static)
+    else ()
+        set(BAIDUMAP_TEST_FRAMEWORK HuxerUI::huxerui)
+    endif ()
+
     add_executable(baidumap_model_tests tests/model_tests.cpp)
-    target_link_libraries(baidumap_model_tests PRIVATE HuxerUI::BaiduMap)
+    target_link_libraries(baidumap_model_tests PRIVATE HuxerUI::BaiduMap ${BAIDUMAP_TEST_FRAMEWORK})
     add_test(NAME baidumap.model COMMAND baidumap_model_tests)
 
     add_executable(baidumap_payload_tests tests/payload_tests.cpp)
     target_include_directories(baidumap_payload_tests PRIVATE src)
-    target_link_libraries(baidumap_payload_tests PRIVATE HuxerUI::BaiduMap)
+    target_link_libraries(baidumap_payload_tests PRIVATE HuxerUI::BaiduMap ${BAIDUMAP_TEST_FRAMEWORK})
     add_test(NAME baidumap.payload COMMAND baidumap_payload_tests)
 endif ()

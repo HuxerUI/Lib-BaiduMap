@@ -14,7 +14,7 @@ namespace = "huxerui::baidumap"
 id        = "org.huxerui.lib.baidumap"
 
 [dependencies]
-huxerui.huxerui = "0.8.0"
+huxerui.huxerui = "0.9.0"
 
 [targets.huxerui_baidumap]
 kind = "lib"
@@ -38,6 +38,3 @@ frameworks = ["BaiduMapAPI_Base", "BaiduMapAPI_Map", "UIKit", "CoreLocation", "Q
               "CoreTelephony", "Security", "CoreGraphics", "CoreText", "AVFAudio", "OpenGLES",
               "Metal", "MetalKit", "GLKit", "CoreMotion", "Accelerate"]
 libraries = ["z", "sqlite3"]
-
-[target.'cfg(not(any(env = "android", os = "ios")))'.build]
-sources = ["platform/unsupported/map_unavailable.cpp"]
